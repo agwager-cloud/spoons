@@ -1,0 +1,16 @@
+# Spoons on the home server. Listens only on this machine; the Cloudflare Tunnel
+# sends spoons.pifractal.com here.
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: home-server/Dockerfile
+    container_name: game-spoons
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8355:3000"
+    mem_limit: 512m
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"

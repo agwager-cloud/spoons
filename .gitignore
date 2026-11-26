@@ -5,3 +5,5 @@ shared/dist
 .env
 *.zip
 .DS_Store
+dist/
+release/
